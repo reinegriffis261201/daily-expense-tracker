@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daily Expense Tracker — log spending by category, see today's and this month's totals, and stay inside a monthly budget. Data stays in your browser.">
+  <title>Daily Expense Tracker — Know where your money goes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">💰 Spending · No account needed</span>
+      <h1>Daily <span>Expense Tracker</span></h1>
+      <p>Log each expense in seconds, see what today and this month really cost, and watch your budget before it runs out. <br><em>Theo dõi chi tiêu hằng ngày — ghi nhanh, xem tổng theo ngày / tháng, và giữ trong ngân sách.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statToday">0 ₫</b><span>spent today</span></div>
+        <div class="stat"><b id="statMonth">0 ₫</b><span>spent this month</span></div>
+        <div class="stat"><b id="statCount">0</b><span>expenses this month</span></div>
+        <div class="stat"><b id="statAvg">0 ₫</b><span>average / day this month</span></div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-head">
+          <label for="budgetInput">Monthly budget / Ngân sách tháng (₫)</label>
+          <strong id="budgetLeft">—</strong>
+        </div>
+        <div class="budget-bar"><div class="budget-fill" id="budgetFill"></div></div>
+        <div class="budget-row">
+          <input type="number" id="budgetInput" min="0" step="1000" placeholder="e.g. 5,000,000">
+          <button class="btn small" id="saveBudgetBtn" type="button">Save budget</button>
+          <span id="budgetNote">Set a budget to see how much is left.</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card form-card">
+        <h2>Add an expense</h2>
+        <form id="expenseForm">
+          <label>Amount (₫)
+            <input type="number" id="amountInput" min="1" step="1000" placeholder="e.g. 50000" required>
+          </label>
+          <label>Category
+            <select id="categoryInput">
+              <option value="🍜 Food &amp; drink">🍜 Food &amp; drink · Ăn uống</option>
+              <option value="🛵 Transport">🛵 Transport · Di chuyển</option>
+              <option value="🛍️ Shopping">🛍️ Shopping · Mua sắm</option>
+              <option value="🎬 Entertainment">🎬 Entertainment · Giải trí</option>
+              <option value="🧾 Bills">🧾 Bills · Hóa đơn</option>
+              <option value="💊 Health">💊 Health · Sức khỏe</option>
+              <option value="📦 Other">📦 Other · Khác</option>
+            </select>
+          </label>
+          <label>Date
+            <input type="date" id="dateInput" required>
+          </label>
+          <label>Note (optional)
+            <input type="text" id="noteInput" maxlength="120" placeholder="e.g. Lunch with friends…" autocomplete="off">
+          </label>
+          <button class="btn primary" type="submit">+ Add expense</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>By category — this month</h2>
+          <button class="btn small" id="exportBtn" type="button">⬇ Export CSV</button>
+        </div>
+        <div id="breakdown"><p class="muted">No expenses yet this month — add one above.</p></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Recent expenses</h2>
+          <select id="filterInput" aria-label="Filter by category">
+            <option value="">All categories</option>
+            <option value="🍜 Food &amp; drink">🍜 Food &amp; drink</option>
+            <option value="🛵 Transport">🛵 Transport</option>
+            <option value="🛍️ Shopping">🛍️ Shopping</option>
+            <option value="🎬 Entertainment">🎬 Entertainment</option>
+            <option value="🧾 Bills">🧾 Bills</option>
+            <option value="💊 Health">💊 Health</option>
+            <option value="📦 Other">📦 Other</option>
+          </select>
+        </div>
+        <ul class="list" id="expenseList"></ul>
+        <p class="muted" id="emptyNote">Nothing here yet.</p>
+        <button class="btn danger small" id="clearBtn" type="button">Clear all expenses</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>Everything is saved in this browser (<code>localStorage</code>) — nothing is uploaded, no account, no API key.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
